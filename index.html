@@ -1,0 +1,348 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daniellen Distribuidora | Produtos de Beleza Profissionais</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        html { scroll-behavior: smooth; }
+        .hero-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1560066984-138dadb4c035?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+</head>
+<body class="font-sans bg-slate-50 text-slate-800">
+
+    <!-- Toast Notification (Hidden by default) -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg transform transition-all duration-300 translate-y-20 opacity-0 z-50 flex items-center gap-3">
+        <i class="fas fa-check-circle text-xl"></i>
+        <span id="toast-message">Produto adicionado ao carrinho!</span>
+    </div>
+
+    <!-- Header / Navbar -->
+    <header class="bg-white shadow-md fixed w-full top-0 z-40">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#" class="flex items-center gap-2 text-2xl font-bold text-rose-600">
+                <i class="fas fa-spa"></i>
+                <span>Daniellen <span class="text-slate-700 text-lg font-semibold block sm:inline">Distribuidora</span></span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex gap-6 items-center font-medium">
+                <a href="#inicio" class="hover:text-rose-600 transition-colors">Início</a>
+                <a href="#categorias" class="hover:text-rose-600 transition-colors">Categorias</a>
+                <a href="#produtos" class="hover:text-rose-600 transition-colors">Produtos</a>
+                <a href="#sobre" class="hover:text-rose-600 transition-colors">Sobre Nós</a>
+                <a href="#contato" class="bg-rose-600 text-white px-5 py-2 rounded-full hover:bg-rose-700 transition-colors shadow-sm">
+                    Fale Conosco
+                </a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-2xl text-slate-700 focus:outline-none">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 absolute w-full shadow-lg">
+            <div class="flex flex-col px-4 py-2">
+                <a href="#inicio" class="py-3 border-b border-slate-50 hover:text-rose-600 mobile-link">Início</a>
+                <a href="#categorias" class="py-3 border-b border-slate-50 hover:text-rose-600 mobile-link">Categorias</a>
+                <a href="#produtos" class="py-3 border-b border-slate-50 hover:text-rose-600 mobile-link">Produtos</a>
+                <a href="#sobre" class="py-3 border-b border-slate-50 hover:text-rose-600 mobile-link">Sobre Nós</a>
+                <a href="#contato" class="py-3 hover:text-rose-600 font-semibold text-rose-600 mobile-link">Fale Conosco</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero-bg h-screen min-h-[600px] flex items-center justify-center text-center mt-16 md:mt-0">
+        <div class="container mx-auto px-4">
+            <h1 class="text-4xl md:text-6xl font-extrabold text-white mb-6 drop-shadow-md">
+                Tudo para Profissionais da <span class="text-rose-400">Beleza</span>
+            </h1>
+            <p class="text-lg md:text-2xl text-slate-200 mb-10 max-w-2xl mx-auto drop-shadow">
+                Distribuição de produtos, equipamentos e ferramentas de alta qualidade para Cabeleireiros, Manicures e Pedicures.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#produtos" class="bg-white text-rose-600 font-bold px-8 py-4 rounded-full hover:bg-slate-100 transition-colors shadow-lg text-lg">
+                    Ver Catálogo
+                </a>
+                <a href="https://wa.me/5582988446722?text=Olá! Gostaria de saber mais sobre os produtos da Daniellen Distribuidora." target="_blank" class="bg-green-500 text-white font-bold px-8 py-4 rounded-full hover:bg-green-600 transition-colors shadow-lg text-lg flex items-center justify-center gap-2">
+                    <i class="fab fa-whatsapp text-2xl"></i> Peça pelo WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categorias" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-800 mb-4">Nossas Especialidades</h2>
+                <div class="w-24 h-1 bg-rose-500 mx-auto rounded-full"></div>
+                <p class="text-slate-600 mt-4 max-w-2xl mx-auto">Fornecemos as melhores marcas e ferramentas para garantir o sucesso do seu salão de beleza ou estúdio.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-5xl mx-auto">
+                <!-- Categoria 1 -->
+                <div class="rounded-2xl overflow-hidden shadow-lg group relative cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Equipamentos para Cabeleireiro" class="w-full h-80 object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-8">
+                        <h3 class="text-3xl font-bold text-white mb-2">Cabeleireiros</h3>
+                        <p class="text-slate-300">Secadores, pranchas, tesouras, escovas, colorações e linhas de tratamento profissional.</p>
+                    </div>
+                </div>
+                <!-- Categoria 2 -->
+                <div class="rounded-2xl overflow-hidden shadow-lg group relative cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1519014816548-bf5fe459e36e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Produtos para Manicure" class="w-full h-80 object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-8">
+                        <h3 class="text-3xl font-bold text-white mb-2">Manicure & Pedicure</h3>
+                        <p class="text-slate-300">Esmaltes, alicates inox, estufas, lixas, bases de tratamento e descartáveis.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Destaques / Produtos -->
+    <section id="produtos" class="py-20 bg-slate-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-800 mb-4">Produtos em Destaque</h2>
+                <div class="w-24 h-1 bg-rose-500 mx-auto rounded-full"></div>
+            </div>
+
+            <!-- Grid de Produtos -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                
+                <!-- Produto 1 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow flex flex-col">
+                    <div class="h-48 bg-slate-200 relative">
+                        <img src="https://images.unsplash.com/photo-1599305090598-fe179d501227?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Secador Profissional" class="w-full h-full object-cover">
+                        <span class="absolute top-3 right-3 bg-rose-500 text-white text-xs font-bold px-2 py-1 rounded">Mais Vendido</span>
+                    </div>
+                    <div class="p-5 flex flex-col flex-grow">
+                        <p class="text-xs text-rose-500 font-semibold mb-1">CABELEIREIRO</p>
+                        <h4 class="text-lg font-bold text-slate-800 mb-2">Secador Profissional 2400W Íons</h4>
+                        <p class="text-slate-600 text-sm mb-4">Potência extrema e secagem rápida para o dia a dia no salão.</p>
+                        <div class="mt-auto flex items-center justify-between">
+                            <button onclick="comprarProduto('Secador Profissional')" class="bg-slate-800 text-white px-4 py-2 rounded hover:bg-slate-700 transition-colors w-full text-center">
+                                <i class="fas fa-shopping-cart mr-2"></i> Cotar Preço
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produto 2 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow flex flex-col">
+                    <div class="h-48 bg-slate-200 relative">
+                        <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Kit Alicates" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-5 flex flex-col flex-grow">
+                        <p class="text-xs text-rose-500 font-semibold mb-1">MANICURE</p>
+                        <h4 class="text-lg font-bold text-slate-800 mb-2">Kit Alicates de Cutícula Inox</h4>
+                        <p class="text-slate-600 text-sm mb-4">Aço inoxidável esterilizável em autoclave. Alta durabilidade e corte preciso.</p>
+                        <div class="mt-auto flex items-center justify-between">
+                            <button onclick="comprarProduto('Kit Alicates Inox')" class="bg-slate-800 text-white px-4 py-2 rounded hover:bg-slate-700 transition-colors w-full text-center">
+                                <i class="fas fa-shopping-cart mr-2"></i> Cotar Preço
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produto 3 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow flex flex-col">
+                    <div class="h-48 bg-slate-200 relative">
+                        <!-- Placeholder using unplash abstract color for nail polish -->
+                        <img src="https://images.unsplash.com/photo-1516975080661-460d3dce8e00?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Coleção Esmaltes" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-5 flex flex-col flex-grow">
+                        <p class="text-xs text-rose-500 font-semibold mb-1">MANICURE</p>
+                        <h4 class="text-lg font-bold text-slate-800 mb-2">Coleção Esmaltes Gel Pro</h4>
+                        <p class="text-slate-600 text-sm mb-4">Cores intensas, longa duração e brilho impecável. Kit com 10 unidades.</p>
+                        <div class="mt-auto flex items-center justify-between">
+                            <button onclick="comprarProduto('Coleção Esmaltes Gel')" class="bg-slate-800 text-white px-4 py-2 rounded hover:bg-slate-700 transition-colors w-full text-center">
+                                <i class="fas fa-shopping-cart mr-2"></i> Cotar Preço
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produto 4 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow flex flex-col">
+                    <div class="h-48 bg-slate-200 relative">
+                        <img src="https://images.unsplash.com/photo-1582095133179-bfd08e2fc6b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Kit Tesouras" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-5 flex flex-col flex-grow">
+                        <p class="text-xs text-rose-500 font-semibold mb-1">CABELEIREIRO</p>
+                        <h4 class="text-lg font-bold text-slate-800 mb-2">Kit Tesouras Fio Navalha/Laser</h4>
+                        <p class="text-slate-600 text-sm mb-4">Design ergonômico, ideal para cortes de precisão e desfiados.</p>
+                        <div class="mt-auto flex items-center justify-between">
+                            <button onclick="comprarProduto('Kit Tesouras')" class="bg-slate-800 text-white px-4 py-2 rounded hover:bg-slate-700 transition-colors w-full text-center">
+                                <i class="fas fa-shopping-cart mr-2"></i> Cotar Preço
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="https://wa.me/5582988446722?text=Olá, quero ver o catálogo completo de produtos." target="_blank" class="inline-block border-2 border-rose-500 text-rose-600 font-bold px-8 py-3 rounded-full hover:bg-rose-500 hover:text-white transition-colors">
+                    Solicitar Catálogo Completo
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre Section -->
+    <section id="sobre" class="py-20 bg-white">
+        <div class="container mx-auto px-4 flex flex-col lg:flex-row items-center gap-12">
+            <div class="lg:w-1/2">
+                <img src="https://images.unsplash.com/photo-1521590832167-7bfcfaa6362f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Sobre a Daniellen Distribuidora" class="rounded-2xl shadow-xl w-full">
+            </div>
+            <div class="lg:w-1/2">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-800 mb-6">Sua Parceira no Sucesso da Beleza</h2>
+                <p class="text-slate-600 mb-6 text-lg leading-relaxed">
+                    A <strong>Daniellen Distribuidora</strong> nasceu com a missão de fornecer aos profissionais da beleza as melhores ferramentas e produtos do mercado. Entendemos que um corte perfeito ou uma unha impecável dependem tanto do talento do profissional quanto da qualidade do material utilizado.
+                </p>
+                <ul class="space-y-4 mb-8">
+                    <li class="flex items-start gap-3">
+                        <i class="fas fa-check-circle text-rose-500 text-xl mt-1"></i>
+                        <span class="text-slate-700"><strong>Qualidade Garantida:</strong> Trabalhamos apenas com marcas reconhecidas.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i class="fas fa-shipping-fast text-rose-500 text-xl mt-1"></i>
+                        <span class="text-slate-700"><strong>Entrega Rápida:</strong> Agilidade para que seu salão nunca pare.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i class="fas fa-headset text-rose-500 text-xl mt-1"></i>
+                        <span class="text-slate-700"><strong>Atendimento Personalizado:</strong> Suporte direto pelo WhatsApp para suas dúvidas.</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action / Contato -->
+    <section id="contato" class="py-20 bg-rose-600 text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-8">Faça seu Pedido ou Tire suas Dúvidas</h2>
+            <p class="text-xl text-rose-100 mb-10 max-w-2xl mx-auto">
+                Nossa equipe está pronta para atender você, fornecer orçamentos e ajudar a escolher os melhores produtos para o seu negócio.
+            </p>
+            
+            <div class="flex flex-col md:flex-row justify-center items-center gap-6 md:gap-12">
+                <!-- WhatsApp Card -->
+                <a href="https://wa.me/5582988446722?text=Olá, vim pelo site e gostaria de atendimento." target="_blank" class="bg-white text-slate-800 p-6 rounded-2xl shadow-xl hover:-translate-y-2 transition-transform duration-300 w-full md:w-80 flex flex-col items-center">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-4">
+                        <i class="fab fa-whatsapp text-4xl text-green-500"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">WhatsApp</h3>
+                    <p class="text-slate-500 mb-4">(82) 98844-6722</p>
+                    <span class="text-green-500 font-semibold">Chamar agora <i class="fas fa-arrow-right ml-1"></i></span>
+                </a>
+
+                <!-- Email Card -->
+                <a href="mailto:Daniellendistribuidora@gmail.com" class="bg-white text-slate-800 p-6 rounded-2xl shadow-xl hover:-translate-y-2 transition-transform duration-300 w-full md:w-80 flex flex-col items-center">
+                    <div class="w-16 h-16 bg-rose-100 rounded-full flex items-center justify-center mb-4">
+                        <i class="far fa-envelope text-3xl text-rose-500"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">E-mail</h3>
+                    <p class="text-slate-500 mb-4 text-sm break-all">Daniellendistribuidora@gmail.com</p>
+                    <span class="text-rose-500 font-semibold">Enviar e-mail <i class="fas fa-arrow-right ml-1"></i></span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-300 py-12">
+        <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
+            <div>
+                <a href="#" class="flex items-center justify-center md:justify-start gap-2 text-2xl font-bold text-white mb-4">
+                    <i class="fas fa-spa text-rose-500"></i>
+                    <span>Daniellen <span class="text-slate-400 text-lg">Distribuidora</span></span>
+                </a>
+                <p class="text-slate-400 text-sm">
+                    A escolha certa para os profissionais da beleza. Qualidade, preço justo e entrega rápida.
+                </p>
+            </div>
+            
+            <div>
+                <h4 class="text-white font-bold text-lg mb-4">Links Rápidos</h4>
+                <ul class="space-y-2">
+                    <li><a href="#inicio" class="hover:text-rose-400 transition-colors">Início</a></li>
+                    <li><a href="#produtos" class="hover:text-rose-400 transition-colors">Catálogo de Produtos</a></li>
+                    <li><a href="#sobre" class="hover:text-rose-400 transition-colors">Sobre Nós</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-white font-bold text-lg mb-4">Atendimento</h4>
+                <ul class="space-y-2">
+                    <li><i class="fab fa-whatsapp mr-2 text-green-400"></i> (82) 98844-6722</li>
+                    <li><i class="far fa-envelope mr-2 text-rose-400"></i> Daniellendistribuidora@gmail.com</li>
+                    <li class="mt-4 flex justify-center md:justify-start gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-rose-500 transition-colors text-white"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-rose-500 transition-colors text-white"><i class="fab fa-facebook-f"></i></a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="container mx-auto px-4 mt-12 pt-8 border-t border-slate-800 text-center text-sm text-slate-500">
+            &copy; 2026 Daniellen Distribuidora. Todos os direitos reservados.
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Function to simulate adding/quoting a product and redirecting to WhatsApp
+        function comprarProduto(nomeProduto) {
+            // Show toast notification
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            
+            toastMsg.textContent = `Preparando cotação para: ${nomeProduto}`;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            
+            // Hide toast after 3 seconds
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+
+            // Redirect to WhatsApp after a tiny delay
+            setTimeout(() => {
+                const phone = "5582988446722";
+                const message = encodeURIComponent(`Olá! Gostaria de saber o preço e mais detalhes sobre o produto: *${nomeProduto}* que vi no site.`);
+                window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
+
+```
